@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 上線到自訂網址後，請將下方網址換成你的正式網域
+Sitemap: https://example.com/sitemap.xml

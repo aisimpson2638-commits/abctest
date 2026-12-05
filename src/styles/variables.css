@@ -1,0 +1,38 @@
+:root {
+  /* 品牌暖色系 — 香港大坑手作烘焙小店氛圍 */
+  --bg-cream: #faf6f0;
+  --bg-warm: #f3ebe0;
+  --bg-card: #ffffff;
+  --bg-soft-accent: #efe4d6;
+
+  --text-dark: #2e241f;
+  --text-body: #54453c;
+  --text-muted: #847368;
+
+  --brand-brown: #5c3d2e;
+  --brand-brown-dark: #422a1e;
+  --brand-caramel: #c68b59;
+  --brand-caramel-light: #e6c9a8;
+  --brand-matcha: #6f8463;
+  --brand-berry: #c25e52;
+
+  --whatsapp-green: #1f8a4c;
+  --whatsapp-green-hover: #176f3c;
+
+  --border-subtle: rgba(92, 61, 46, 0.12);
+  --shadow-sm: 0 4px 14px rgba(46, 36, 31, 0.06);
+  --shadow-md: 0 12px 30px rgba(46, 36, 31, 0.09);
+  --shadow-lg: 0 20px 44px rgba(46, 36, 31, 0.14);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --font-serif: 'Noto Serif TC', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+
+  --container-max: 1120px;
+  --nav-height: 76px;
+  --transition: 0.24s cubic-bezier(0.25, 0.8, 0.25, 1);
+}

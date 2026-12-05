@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>微甜菓室 MiuTim Patisserie｜網站即時預覽（首頁／產品／關於我們）</title>
+    <style>
+      :root {
+        --bg-cream: #faf6f0;
+        --bg-warm: #f3ebe0;
+        --bg-card: #ffffff;
+        --bg-soft-accent: #efe4d6;
+        --text-dark: #2e241f;
+        --text-body: #54453c;
+        --text-muted: #847368;
+        --brand-brown: #5c3d2e;
+        --brand-brown-dark: #422a1e;
+        --brand-caramel: #c68b59;
+        --brand-caramel-light: #e6c9a8;
+        --whatsapp-green: #1f8a4c;
+        --whatsapp-green-hover: #176f3c;
+        --border-subtle: rgba(92, 61, 46, 0.12);
+        --shadow-sm: 0 4px 14px rgba(46, 36, 31, 0.06);
+        --shadow-md: 0 12px 30px rgba(46, 36, 31, 0.09);
+        --shadow-lg: 0 20px 44px rgba(46, 36, 31, 0.14);
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-pill: 999px;
+        --font-serif: 'Songti TC', 'Noto Serif TC', Georgia, serif;
+        --font-sans: 'PingFang HK', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+        --container-max: 1120px;
+        --transition: 0.24s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; font-size: 16px; }
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        color: var(--text-body);
+        background-color: var(--bg-cream);
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, h4 {
+        margin: 0 0 0.6em;
+        font-family: var(--font-serif);
+        color: var(--text-dark);
+        line-height: 1.32;
+        font-weight: 600;
+      }
+      p { margin: 0 0 1rem; }
+      a { color: inherit; text-decoration: none; }
+      button { font-family: inherit; cursor: pointer; }
+      .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 20px; }
+      .section { padding: 68px 0; }
+      .section-warm { background-color: var(--bg-warm); }
+      .section-header { text-align: center; max-width: 640px; margin: 0 auto 42px; }
+      .section-eyebrow {
+        display: inline-block;
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--brand-caramel);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .section-title { font-size: clamp(1.65rem, 3vw, 2.25rem); margin-bottom: 12px; }
+      .section-subtitle { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 0; }
+
+      /* Preview Banner */
+      .preview-bar {
+        background-color: var(--brand-brown-dark);
+        color: #f7efe6;
+        font-size: 0.82rem;
+        padding: 8px 16px;
+        text-align: center;
+      }
+      .preview-bar strong { color: var(--brand-caramel-light); }
+
+      /* Navbar */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        height: 76px;
+        background-color: rgba(250, 246, 240, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .navbar__inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .navbar__brand { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+      .navbar__logo {
+        width: 38px; height: 38px; border-radius: 12px;
+        background-color: var(--bg-soft-accent);
+        display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      }
+      .navbar__brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+      .navbar__brand-zh { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--text-dark); letter-spacing: 0.06em; }
+      .navbar__brand-en { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.08em; }
+      .navbar__nav { display: flex; align-items: center; gap: 26px; }
+      .navbar__link {
+        position: relative;
+        background: none;
+        border: none;
+        font-size: 0.96rem;
+        font-weight: 500;
+        color: var(--text-body);
+        padding: 6px 2px;
+        transition: color var(--transition);
+      }
+      .navbar__link:hover, .navbar__link.is-active { color: var(--brand-brown); }
+      .navbar__link.is-active::after {
+        content: '';
+        position: absolute;
+        left: 0; right: 0; bottom: -2px;
+        height: 2px; border-radius: 2px;
+        background-color: var(--brand-caramel);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 12px 24px; border-radius: var(--radius-pill);
+        font-size: 0.95rem; font-weight: 500; border: 1.5px solid transparent;
+        transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+      }
+      .btn:hover { transform: translateY(-2px); }
+      .btn-primary { background-color: var(--brand-brown); color: #fff; box-shadow: var(--shadow-sm); }
+      .btn-primary:hover { background-color: var(--brand-brown-dark); }
+      .btn-outline { background: transparent; border-color: var(--brand-brown); color: var(--brand-brown); }
+      .btn-outline:hover { background-color: var(--brand-brown); color: #fff; }
+      .wa-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 11px 20px; border-radius: var(--radius-pill);
+        font-size: 0.92rem; font-weight: 500; border: 1.5px solid transparent;
+        background-color: var(--whatsapp-green); color: #fff;
+        box-shadow: 0 6px 18px rgba(31, 138, 76, 0.22);
+        transition: transform var(--transition), background-color var(--transition);
+      }
+      .wa-btn:hover { transform: translateY(-2px); background-color: var(--whatsapp-green-hover); }
+      .wa-btn--outline { background: transparent; border-color: var(--whatsapp-green); color: var(--whatsapp-green); box-shadow: none; }
+      .wa-btn--outline:hover { background-color: var(--whatsapp-green); color: #fff; }
+      .wa-btn--compact { padding: 8px 15px; font-size: 0.86rem; }
+      .wa-btn--full { width: 100%; }
+
+      /* Cake Artwork */
+      .cake-art {
+        position: relative; width: 100%; aspect-ratio: 4 / 3;
+        border-radius: var(--radius-md); overflow: hidden;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .cake-art__svg { width: 82%; height: auto; transition: transform 0.4s ease; }
+      .cake-art:hover .cake-art__svg { transform: translateY(-4px) scale(1.03); }
+      .cake-art__badge {
+        position: absolute; top: 12px; left: 12px;
+        background: rgba(255,255,255,0.92); color: var(--brand-brown);
+        padding: 5px 12px; border-radius: var(--radius-pill);
+        font-size: 0.78rem; font-weight: 600;
+        box-shadow: 0 4px 12px rgba(46,36,31,0.08);
+      }
+      .cake-art__caption {
+        position: absolute; bottom: 10px; right: 14px;
+        font-size: 0.7rem; letter-spacing: 0.14em; font-weight: 600; color: rgba(46,36,31,0.48);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 56px 0 70px;
+        background: radial-gradient(circle at top right, rgba(230, 201, 168, 0.36), transparent 52%), var(--bg-cream);
+      }
+      .hero__grid { display: grid; grid-template-columns: 1.15fr 0.95fr; align-items: center; gap: 44px; }
+      .hero__badge {
+        display: inline-block; padding: 6px 14px; border-radius: var(--radius-pill);
+        background-color: var(--bg-soft-accent); color: var(--brand-brown);
+        font-size: 0.84rem; font-weight: 500; margin-bottom: 16px;
+      }
+      .hero__title { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.25; margin-bottom: 18px; }
+      .hero__title span { color: var(--brand-caramel); }
+      .hero__desc { font-size: 1.02rem; max-width: 520px; margin-bottom: 26px; }
+      .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+      .hero__stats { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 20px; border-top: 1px solid var(--border-subtle); }
+      .hero__stat strong { display: block; font-family: var(--font-serif); font-size: 1.35rem; color: var(--brand-brown); }
+      .hero__stat span { font-size: 0.84rem; color: var(--text-muted); }
+      .hero__showcase-card {
+        background: var(--bg-card); padding: 18px; border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg); border: 1px solid var(--border-subtle);
+      }
+      .hero__showcase-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 6px 4px; }
+      .hero__showcase-meta h3 { font-size: 1.12rem; margin-bottom: 4px; }
+      .hero__showcase-meta p { font-size: 0.86rem; color: var(--text-muted); margin: 0; }
+      .hero__showcase-price {
+        white-space: nowrap; font-weight: 600; color: var(--brand-brown);
+        background: var(--bg-warm); padding: 6px 12px; border-radius: var(--radius-pill); font-size: 0.9rem;
+      }
+
+      /* Grids & Cards */
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+      .card {
+        background: var(--bg-card); border-radius: var(--radius-md); padding: 26px 22px;
+        border: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm);
+      }
+      .card-icon {
+        width: 48px; height: 48px; border-radius: 14px; background: var(--bg-warm);
+        display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 14px;
+      }
+      .step-num { display: inline-block; font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--brand-caramel); margin-bottom: 8px; }
+
+      /* Product Cards */
+      .category-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      .category-tab {
+        padding: 9px 18px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
+        background: var(--bg-card); color: var(--text-body); font-size: 0.9rem; font-weight: 500;
+      }
+      .category-tab.is-active { background: var(--brand-brown); border-color: var(--brand-brown); color: #fff; }
+      .product-card {
+        background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-sm); padding: 14px; display: flex; flex-direction: column;
+        transition: transform var(--transition), box-shadow var(--transition);
+      }
+      .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+      .product-card__body { padding: 14px 6px 6px; display: flex; flex-direction: column; flex: 1; }
+      .product-card__meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+      .product-card__cat { font-size: 0.78rem; font-weight: 600; color: var(--brand-caramel); }
+      .product-card__lead { font-size: 0.76rem; color: var(--text-muted); background: var(--bg-warm); padding: 2px 10px; border-radius: var(--radius-pill); }
+      .product-card__en { font-size: 0.78rem; color: var(--text-muted); margin: -6px 0 10px; }
+      .product-card__desc { font-size: 0.9rem; margin-bottom: 12px; }
+      .product-card__details {
+        font-size: 0.82rem; color: var(--text-muted); background: var(--bg-cream);
+        padding: 10px 12px; border-radius: var(--radius-sm); margin-bottom: 14px;
+      }
+      .product-card__sizes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; margin-top: auto; }
+      .size-pill {
+        display: flex; flex-direction: column; align-items: flex-start; padding: 8px 10px;
+        border-radius: var(--radius-sm); border: 1.5px solid var(--border-subtle);
+        background: #fff; text-align: left;
+      }
+      .size-pill span { font-size: 0.75rem; color: var(--text-muted); }
+      .size-pill strong { font-size: 0.95rem; color: var(--brand-brown); }
+      .size-pill.is-selected { border-color: var(--brand-brown); background: var(--bg-warm); }
+
+      /* About */
+      .founder-grid { display: grid; grid-template-columns: 0.9fr 1.25fr; gap: 36px; align-items: center; }
+      .founder-card {
+        background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+        padding: 32px 26px; text-align: center; box-shadow: var(--shadow-sm);
+      }
+      .founder-avatar {
+        width: 74px; height: 74px; margin: 0 auto 14px; border-radius: 50%;
+        background: var(--bg-soft-accent); display: flex; align-items: center; justify-content: center; font-size: 2.2rem;
+      }
+      .visit-card {
+        display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 32px;
+        background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+        padding: 36px 32px; box-shadow: var(--shadow-sm);
+      }
+      .visit-hours { background: var(--bg-warm); border-radius: var(--radius-md); padding: 24px; }
+      .visit-hours ul { list-style: none; padding: 0; margin: 0 0 14px; }
+      .visit-hours li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border-subtle); font-size: 0.9rem; }
+
+      /* CTA & Footer */
+      .cta-box {
+        background: linear-gradient(135deg, var(--brand-brown) 0%, #744d38 100%);
+        color: #fff; border-radius: var(--radius-lg); padding: 40px 36px;
+        display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      }
+      .cta-box h2 { color: #fff; margin-bottom: 8px; }
+      .cta-box p { color: rgba(255,255,255,0.84); margin: 0; }
+      .footer { background: var(--brand-brown-dark); color: rgba(250,246,240,0.85); padding: 48px 0 22px; margin-top: 40px; }
+      .footer__bottom { border-top: 1px solid rgba(250,246,240,0.12); margin-top: 28px; padding-top: 18px; font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+      /* Floating WhatsApp & dataLayer Toast */
+      .floating-wa {
+        position: fixed; right: 20px; bottom: 20px; z-index: 90;
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 12px 18px; border-radius: var(--radius-pill);
+        background: var(--whatsapp-green); color: #fff; font-size: 0.9rem; font-weight: 500;
+        box-shadow: 0 12px 28px rgba(31, 138, 76, 0.34);
+      }
+      .dl-toast {
+        position: fixed; left: 20px; bottom: 20px; z-index: 95;
+        max-width: 360px; background: #1e1a17; color: #f6efe6;
+        padding: 14px 16px; border-radius: 14px; font-size: 0.8rem;
+        box-shadow: var(--shadow-lg); border: 1px solid rgba(230,201,168,0.28);
+        opacity: 0; pointer-events: none; transform: translateY(12px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .dl-toast.is-visible { opacity: 1; transform: translateY(0); }
+      .dl-toast pre { margin: 6px 0 0; font-family: ui-monospace, monospace; font-size: 0.74rem; color: #a7e3b6; white-space: pre-wrap; }
+
+      @media (max-width: 900px) {
+        .hero__grid, .grid-3, .founder-grid, .visit-card { grid-template-columns: 1fr; }
+        .cta-box { flex-direction: column; align-items: flex-start; }
+        .navbar__nav { gap: 14px; }
+        .navbar__cta { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="preview-bar">
+      <strong>即時預覽模式</strong>：可點擊上方切換「首頁／蛋糕款式／關於我們」、篩選分類與切換 4吋／6吋價錢；點擊任何 WhatsApp 按鈕會在左下角即時顯示推送到 GA4 的 <strong>whatsapp_click</strong> dataLayer 事件。
+    </div>
+
+    <header class="navbar">
+      <div class="container navbar__inner">
+        <div class="navbar__brand" onclick="navigate('home')">
+          <span class="navbar__logo">🍰</span>
+          <span class="navbar__brand-text">
+            <span class="navbar__brand-zh">微甜菓室</span>
+            <span class="navbar__brand-en">MiuTim Patisserie</span>
+          </span>
+        </div>
+        <nav class="navbar__nav">
+          <button type="button" class="navbar__link" data-page="home" onclick="navigate('home')">首頁</button>
+          <button type="button" class="navbar__link" data-page="products" onclick="navigate('products')">蛋糕款式</button>
+          <button type="button" class="navbar__link" data-page="about" onclick="navigate('about')">關於我們</button>
+          <div class="navbar__cta">
+            <a class="wa-btn wa-btn--compact" target="_blank" rel="noopener noreferrer" onclick="handleWa(event, 'navbar', '一般查詢', '', 0, '你好！我想查詢微甜菓室嘅蛋糕預訂～')">WhatsApp 落單</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="app"></main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="grid-3">
+          <div>
+            <h3 style="color:#fff;margin-bottom:4px;">微甜菓室</h3>
+            <p style="font-size:0.82rem;color:var(--brand-caramel-light);margin-bottom:10px;">MiuTim Patisserie</p>
+            <p style="font-size:0.9rem;">原個蛋糕請提早最少 2 日經 WhatsApp 預訂；每日中午 12:30 起供應限量切件。</p>
+          </div>
+          <div>
+            <h4 style="color:#fff;">網站導覽</h4>
+            <p><a href="#home" onclick="navigate('home');return false;">首頁</a></p>
+            <p><a href="#products" onclick="navigate('products');return false;">手作蛋糕款式</a></p>
+            <p><a href="#about" onclick="navigate('about');return false;">關於微甜菓室</a></p>
+          </div>
+          <div>
+            <h4 style="color:#fff;">大坑門市</h4>
+            <p style="font-size:0.9rem;">香港大坑蓮花宮東街 18 號地舖（天后站 B 出口步行 6 分鐘）</p>
+            <p style="font-size:0.88rem;">星期二至五 12:00–19:30｜星期六日 11:30–20:00｜星期一休息</p>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span>© 2026 微甜菓室 MiuTim Patisserie</span>
+          <span>WhatsApp：852-6542xxxx｜IG：@miutim.patisserie</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="floating-wa" target="_blank" rel="noopener noreferrer" onclick="handleWa(event, 'floating_button', '一般查詢', '', 0, '你好！我想查詢微甜菓室嘅蛋糕預訂～')">💬 WhatsApp 落單</a>
+    <div id="dl-toast" class="dl-toast" aria-live="polite"></div>
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      const WA_HOST = 'wa.me';
+      const WA_PHONE = '8526542xxxx';
+
+      const PALETTES = {
+        matcha: { bgFrom: '#e6eee0', bgTo: '#d4e2ca', sponge: '#7b9967', cream: '#f7f4ec', glaze: '#4f6d3f', accent: '#c7a46c', tag: 'UJI MATCHA' },
+        pistachio: { bgFrom: '#ebe9d8', bgTo: '#d9d8ba', sponge: '#9aab6f', cream: '#f9f6ec', glaze: '#6d7f46', accent: '#a97442', tag: 'SICILIAN PISTACHIO' },
+        taro: { bgFrom: '#eee7f2', bgTo: '#dfd3e8', sponge: '#b79cc7', cream: '#fbf8f3', glaze: '#8f6ea3', accent: '#8c6244', tag: 'TARO MOCHI' },
+        peach: { bgFrom: '#f8ebe4', bgTo: '#f0d8cc', sponge: '#f2c1aa', cream: '#fffaf5', glaze: '#df8b76', accent: '#7b8e70', tag: 'WHITE PEACH' },
+        chocolate: { bgFrom: '#ebe2dc', bgTo: '#dac9be', sponge: '#5c3b2e', cream: '#8d5b44', glaze: '#382219', accent: '#d6a461', tag: 'VALRHONA 70%' },
+        hojicha: { bgFrom: '#eee5db', bgTo: '#decbb8', sponge: '#9e7553', cream: '#f7efe6', glaze: '#6f4c34', accent: '#c99b63', tag: 'KYOTO HOJICHA' }
+      };
+
+      const PRODUCTS = [
+        { id: 'matcha', name: '宇治抹茶麻糬巴斯克芝士蛋糕', en: 'Uji Matcha Mochi Basque Cheesecake', cat: '巴斯克芝士', badge: '人氣 No.1', theme: 'matcha', desc: '小山園若竹抹茶配半熟流心芝士，夾層藏住手打軟糯北海道牛奶麻糬，微苦回甘。', ingredients: '日本小山園抹茶粉、法國忌廉芝士、日本蛋、手作牛奶麻糬', sweetness: 2, lead: '提早 2 日預訂', sizes: [{ label: '4 吋（2–4 人）', price: 268 }, { label: '6 吋（6–8 人）', price: 428 }] },
+        { id: 'pistachio', name: '開心果雙重脆脆巴斯克', en: 'Sicilian Pistachio Crunch Basque', cat: '巴斯克芝士', badge: '店主推介', theme: 'pistachio', desc: '100% 意大利西西里開心果醬打入芝士糊，配自家焦糖開心果脆底，濃郁堅果香氣。', ingredients: '西西里開心果醬、自家烘烤開心果碎、法國忌廉芝士、法式薄脆', sweetness: 2, lead: '提早 2 日預訂', sizes: [{ label: '4 吋（2–4 人）', price: 298 }, { label: '6 吋（6–8 人）', price: 468 }] },
+        { id: 'taro', name: '大甲芋泥麻糬黑糖戚風', en: 'Taro Mochi Brown Sugar Chiffon', cat: '日式戚風', badge: '長輩最愛', theme: 'taro', desc: '每日新鮮蒸壓綿密大甲芋泥，配鬆軟沖繩黑糖戚風及輕盈日本鮮忌廉，入口即化。', ingredients: '台灣大甲芋頭、沖繩黑糖、日本北海道淡忌廉、手作鮮奶麻糬', sweetness: 2, lead: '提早 2 日預訂', sizes: [{ label: '4 吋（2–4 人）', price: 258 }, { label: '6 吋（6–8 人）', price: 418 }] },
+        { id: 'peach', name: '靜岡白桃茉莉花茶戚風', en: 'White Peach & Jasmine Tea Chiffon', cat: '季節限定', badge: '清新低糖', theme: 'peach', desc: '冷泡 18 小時茉莉花茶打發鮮忌廉，夾滿清甜多汁白桃果肉，花香與果香平衡清爽。', ingredients: '台灣茉莉花茶葉、時令白桃、日本低筋麵粉、北海道忌廉', sweetness: 1, lead: '提早 2 日預訂', sizes: [{ label: '4 吋（2–4 人）', price: 268 }, { label: '6 吋（6–8 人）', price: 438 }] },
+        { id: 'chocolate', name: '70% 法芙娜海鹽焦糖朱古力蛋糕', en: '70% Valrhona Salted Caramel Chocolate', cat: '朱古力控', badge: '濃郁之選', theme: 'chocolate', desc: '法國 Valrhona 70% 黑朱古力甘納許配鹽之花焦糖流心，苦甜交織，層次深邃。', ingredients: '法國 Valrhona 70% 黑朱古力、法國鹽之花、自家熬煮焦糖、法國牛油', sweetness: 3, lead: '提早 2 日預訂', sizes: [{ label: '4 吋（2–4 人）', price: 278 }, { label: '6 吋（6–8 人）', price: 448 }] },
+        { id: 'hojicha', name: '京都焙茶栗子蒙布朗戚風', en: 'Kyoto Hojicha Chestnut Mont Blanc', cat: '季節限定', badge: '秋冬限定', theme: 'hojicha', desc: '炭燒京都焙茶忌廉包覆鬆軟戚風，頂層擠上法國栗子蓉與糖漬栗子，溫潤醇厚。', ingredients: '京都炭燒焙茶粉、法國栗子蓉、糖漬栗子粒、日本鮮忌廉', sweetness: 2, lead: '提早 3 日預訂', sizes: [{ label: '4 吋（2–4 人）', price: 278 }, { label: '6 吋（6–8 人）', price: 448 }] }
+      ];
+
+      let currentPage = 'home';
+      let activeCategory = '全部款式';
+      const selectedSizeMap = {};
+      let toastTimer = null;
+
+      function cakeArtHtml(theme, badge) {
+        const p = PALETTES[theme] || PALETTES.matcha;
+        return `
+          <div class="cake-art" style="background:linear-gradient(145deg,${p.bgFrom} 0%,${p.bgTo} 100%)">
+            ${badge ? `<span class="cake-art__badge">${badge}</span>` : ''}
+            <svg class="cake-art__svg" viewBox="0 0 260 190" fill="none">
+              <ellipse cx="130" cy="158" rx="92" ry="15" fill="rgba(46,36,31,0.1)" />
+              <ellipse cx="130" cy="152" rx="88" ry="14" fill="#fffdf9" stroke="rgba(92,61,46,0.14)" stroke-width="2" />
+              <rect x="64" y="78" width="132" height="70" rx="14" fill="${p.sponge}" />
+              <rect x="64" y="106" width="132" height="14" fill="${p.cream}" opacity="0.92" />
+              <path d="M62 82C62 68 92 60 130 60C168 60 198 68 198 82V94C188 100 176 92 164 96C150 100 142 90 130 96C116 102 104 91 92 96C80 101 70 94 62 94V82Z" fill="${p.glaze}" />
+              <circle cx="104" cy="60" r="10" fill="${p.cream}" />
+              <circle cx="130" cy="54" r="12" fill="${p.cream}" />
+              <circle cx="156" cy="60" r="10" fill="${p.cream}" />
+              <circle cx="130" cy="48" r="6" fill="${p.accent}" />
+            </svg>
+            <span class="cake-art__caption">${p.tag}</span>
+          </div>`;
+      }
+
+      function handleWa(e, location, productName, productSize, price, message) {
+        const url = `https://${WA_HOST}/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+        if (e && e.currentTarget) e.currentTarget.href = url;
+        const payload = {
+          event: 'whatsapp_click',
+          click_location: location,
+          page_path: currentPage === 'home' ? '/' : '/' + currentPage,
+          product_name: productName,
+          product_size: productSize,
+          value: price,
+          currency: 'HKD'
+        };
+        window.dataLayer.push(payload);
+        const toast = document.getElementById('dl-toast');
+        toast.innerHTML = `<strong>✅ 已推送 dataLayer 事件（GA4）</strong><pre>${JSON.stringify(payload, null, 2)}</pre>`;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 4200);
+      }
+
+      function setCategory(cat) {
+        activeCategory = cat;
+        render();
+      }
+
+      function selectSize(productId, idx) {
+        selectedSizeMap[productId] = idx;
+        render();
+      }
+
+      function navigate(page) {
+        currentPage = page;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        render();
+      }
+
+      function renderHome() {
+        const featured = [PRODUCTS[0], PRODUCTS[1], PRODUCTS[2]];
+        return `
+          <section class="hero">
+            <div class="container hero__grid">
+              <div>
+                <span class="hero__badge">香港大坑 · 每日新鮮手作</span>
+                <h1 class="hero__title">剛剛好的微甜，<br /><span>留給值得慶祝的日常。</span></h1>
+                <p class="hero__desc">我們相信好蛋糕唔需要靠糖份搶味。嚴選日本宇治茶粉、法國發酵牛油與當造果肉，減糖 30% 手作烘焙，每一啖都食到食材原香。</p>
+                <div class="hero__actions">
+                  <button type="button" class="btn btn-primary" onclick="navigate('products')">瀏覽蛋糕款式</button>
+                  <a class="wa-btn wa-btn--outline" target="_blank" rel="noopener noreferrer" onclick="handleWa(event,'home_hero','一般查詢','',0,'你好！我喺微甜菓室網站見到你哋嘅蛋糕，想查詢預訂日期同款式～')">WhatsApp 查詢落單</a>
+                </div>
+                <div class="hero__stats">
+                  <div class="hero__stat"><strong>-30%</strong><span>減糖輕盈配方</span></div>
+                  <div class="hero__stat"><strong>100%</strong><span>香港小店每日鮮製</span></div>
+                  <div class="hero__stat"><strong>4.9★</strong><span>街坊及回頭客好評</span></div>
+                </div>
+              </div>
+              <div class="hero__showcase-card">
+                ${cakeArtHtml('matcha', '大坑門市每日鮮製')}
+                <div class="hero__showcase-meta">
+                  <div><h3>宇治抹茶麻糬巴斯克</h3><p>小山園若竹抹茶 · 手打北海道牛奶麻糬</p></div>
+                  <span class="hero__showcase-price">HK$268 起</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-warm">
+            <div class="container">
+              <div class="section-header">
+                <span class="section-eyebrow">OUR CRAFT</span>
+                <h2 class="section-title">點解咁多香港客人回頭訂？</h2>
+                <p class="section-subtitle">唔做大量批發，堅持小批次手作，只為保持每一件蛋糕出爐時的最佳口感。</p>
+              </div>
+              <div class="grid-3">
+                <div class="card"><div class="card-icon">🍵</div><h3>嚴選日台法優質食材</h3><p style="margin:0">選用小山園若竹抹茶、意大利西西里開心果醬、法國 Valrhona 朱古力及日本北海道忌廉。</p></div>
+                <div class="card"><div class="card-icon">🌿</div><h3>減糖配方 · 食完唔會膩</h3><p style="margin:0">專為香港人口味微調甜度，連怕甜嘅長輩同小朋友都可以輕鬆食完一大件。</p></div>
+                <div class="card"><div class="card-icon">💬</div><h3>WhatsApp 一對一落單</h3><p style="margin:0">可直接溝通生日牌手寫字句、特別口味微調、自取時間或安排送貨，簡單又貼心。</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container">
+              <div class="section-header">
+                <span class="section-eyebrow">SIGNATURE CAKES</span>
+                <h2 class="section-title">小店人氣招牌蛋糕</h2>
+                <p class="section-subtitle">每款均提供 4 吋（2–4 人）及 6 吋（6–8 人），點擊即可直接 WhatsApp 落單。</p>
+              </div>
+              <div class="grid-3">
+                ${featured.map(p => {
+                  const s = p.sizes[0];
+                  const msg = `你好！我想喺微甜菓室訂購【${p.name}】（${s.label}，HK$${s.price}），請問邊日可以取餅？`;
+                  return `
+                    <article class="product-card">
+                      ${cakeArtHtml(p.theme, p.badge)}
+                      <div class="product-card__body">
+                        <span class="product-card__cat">${p.cat}</span>
+                        <h3>${p.name}</h3>
+                        <p class="product-card__desc">${p.desc}</p>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--border-subtle);margin-top:auto;">
+                          <div><strong style="color:var(--brand-brown);font-size:1.1rem;">HK$${s.price}</strong><div style="font-size:0.75rem;color:var(--text-muted)">起 / ${s.label}</div></div>
+                          <a class="wa-btn wa-btn--compact" target="_blank" rel="noopener noreferrer" onclick="handleWa(event,'home_featured_card','${p.name}','${s.label}',${s.price},'${msg}')">WhatsApp 落單</a>
+                        </div>
+                      </div>
+                    </article>`;
+                }).join('')}
+              </div>
+              <div style="text-align:center;margin-top:34px;">
+                <button type="button" class="btn btn-outline" onclick="navigate('products')">查看全部 6 款手作蛋糕及尺寸價目 →</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" style="padding-top:0">
+            <div class="container">
+              <div class="cta-box">
+                <div>
+                  <h2>準備好為今個週末或生日訂個好蛋糕？</h2>
+                  <p>歡迎直接 WhatsApp 查詢檔期、自訂生日牌字句或企業散水餅訂製。</p>
+                </div>
+                <a class="wa-btn" target="_blank" rel="noopener noreferrer" onclick="handleWa(event,'home_bottom_cta','一般查詢','',0,'你好！我想查詢預訂蛋糕檔期，請問呢個星期仲有無位？')">立即 WhatsApp 查詢</a>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function renderProducts() {
+        const cats = ['全部款式', '巴斯克芝士', '日式戚風', '朱古力控', '季節限定'];
+        const list = activeCategory === '全部款式' ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCategory);
+        return `
+          <section class="section section-warm" style="padding:48px 0 28px;border-bottom:1px solid var(--border-subtle);">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:26px;">
+                <span class="section-eyebrow">OUR CAKES</span>
+                <h1 class="section-title">手作特色蛋糕系列</h1>
+                <p class="section-subtitle">每款均為落單後新鮮製作，附送精美蛋糕盒、刀叉及手寫朱古力生日牌一個。</p>
+              </div>
+              <div class="category-tabs">
+                ${cats.map(c => `<button type="button" class="category-tab ${c === activeCategory ? 'is-active' : ''}" onclick="setCategory('${c}')">${c}</button>`).join('')}
+              </div>
+            </div>
+          </section>
+          <section class="section" style="padding-top:44px;">
+            <div class="container">
+              <div class="grid-3">
+                ${list.map(p => {
+                  const idx = selectedSizeMap[p.id] || 0;
+                  const s = p.sizes[idx];
+                  const msg = `你好！我想喺微甜菓室訂購【${p.name}】（${s.label}，HK$${s.price}），請問邊日可以取餅？`;
+                  return `
+                    <article class="product-card">
+                      ${cakeArtHtml(p.theme, p.badge)}
+                      <div class="product-card__body">
+                        <div class="product-card__meta">
+                          <span class="product-card__cat">${p.cat}</span>
+                          <span class="product-card__lead">${p.lead}</span>
+                        </div>
+                        <h2 style="font-size:1.15rem;">${p.name}</h2>
+                        <p class="product-card__en">${p.en}</p>
+                        <p class="product-card__desc">${p.desc}</p>
+                        <div class="product-card__details">
+                          <div><strong>主要食材：</strong>${p.ingredients}</div>
+                          <div><strong>甜度參考：</strong><span style="color:var(--brand-caramel);letter-spacing:2px;">${'●'.repeat(p.sweetness)}${'○'.repeat(5 - p.sweetness)}</span></div>
+                        </div>
+                        <div class="product-card__sizes">
+                          ${p.sizes.map((sz, i) => `
+                            <button type="button" class="size-pill ${i === idx ? 'is-selected' : ''}" onclick="selectSize('${p.id}', ${i})">
+                              <span>${sz.label}</span>
+                              <strong>HK$${sz.price}</strong>
+                            </button>`).join('')}
+                        </div>
+                        <a class="wa-btn wa-btn--full" target="_blank" rel="noopener noreferrer" onclick="handleWa(event,'products_card','${p.name}','${s.label}',${s.price},'${msg}')">WhatsApp 落單 · HK$${s.price}</a>
+                      </div>
+                    </article>`;
+                }).join('')}
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function renderAbout() {
+        return `
+          <section class="section section-warm" style="padding:56px 0 46px;border-bottom:1px solid var(--border-subtle);">
+            <div class="container" style="max-width:760px;text-align:center;">
+              <span class="section-eyebrow">OUR STORY</span>
+              <h1 class="section-title">藏在大坑小巷的暖光，<br />做一件香港人食完唔會膩的蛋糕。</h1>
+              <p style="margin:0;">「微甜菓室」成立於 2023 年，源自一個好簡單嘅念頭：每次同家人朋友慶祝生日，總係覺得市面蛋糕太甜、忌廉太厚重。於是我們決定自己開爐，把甜度收斂，把茶香、果香同堅果原味放大。</p>
+            </div>
+          </section>
+          <section class="section">
+            <div class="container founder-grid">
+              <div class="founder-card">
+                <div class="founder-avatar">🧁</div>
+                <h2>主理人 · 阿澄（Celia）</h2>
+                <p style="font-size:0.88rem;color:var(--brand-caramel);margin-bottom:16px;">創辦人兼首席甜品師</p>
+                <p style="margin:0;padding-top:14px;border-top:1px solid var(--border-subtle);font-family:var(--font-serif);color:var(--brand-brown);">「少一點糖，反而令大家更專注品嚐食材本身嘅溫度。」</p>
+              </div>
+              <div>
+                <p>曾經喺中環酒店餅房同東京代官山小店學藝 6 年，回到香港後，最想做嘅唔係華麗浮誇嘅打卡蛋糕，而係打開盒會聞到淡淡牛油同茶香、切開會令人想再食第二件嘅真材實料。</p>
+                <p style="margin:0;">每一款新口味由試配方到正式上架，都會經歷最少十次減糖同口感調整。見到街坊由生日訂到結婚週年，再帶埋 BB 嚟買百日宴蛋糕，係小店最大嘅動力。</p>
+              </div>
+            </div>
+          </section>
+          <section class="section section-warm">
+            <div class="container">
+              <div class="visit-card">
+                <div>
+                  <span class="section-eyebrow">VISIT & ORDER</span>
+                  <h2>門市自取與聯絡方式</h2>
+                  <p><strong>大坑門市地址：</strong>香港大坑蓮花宮東街 18 號地舖</p>
+                  <p><strong>前往方法：</strong>港鐵天后站 B 出口步行約 6 分鐘，沿銅鑼灣道轉入蓮花宮東街即達。</p>
+                  <p><strong>WhatsApp 落單：</strong>852-6542xxxx</p>
+                  <a class="wa-btn" target="_blank" rel="noopener noreferrer" onclick="handleWa(event,'about_visit_section','一般查詢','',0,'你好！我想了解多啲微甜菓室嘅門市自取時間或者訂製查詢～')">WhatsApp 聯絡店主查詢</a>
+                </div>
+                <div class="visit-hours">
+                  <h3>營業時間</h3>
+                  <ul>
+                    <li><span>星期二至五</span><strong>12:00 – 19:30</strong></li>
+                    <li><span>星期六、日及公眾假期</span><strong>11:30 – 20:00</strong></li>
+                    <li><span>星期一</span><strong>休息</strong></li>
+                  </ul>
+                  <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">原個蛋糕請提早最少 2 日經 WhatsApp 預訂；每日中午 12:30 起供應限量切件。</p>
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function render() {
+        document.querySelectorAll('.navbar__link').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.page === currentPage);
+        });
+        const app = document.getElementById('app');
+        if (currentPage === 'products') app.innerHTML = renderProducts();
+        else if (currentPage === 'about') app.innerHTML = renderAbout();
+        else app.innerHTML = renderHome();
+      }
+
+      render();
+    </script>
+  </body>
+</html>
